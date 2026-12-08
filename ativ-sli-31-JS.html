@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Validação</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 380px;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s;
+        }
+        /* classes de validação */
+        .erro {
+            border-color: #e74c3c !important;
+            background-color: #ffe6e6;
+        }
+        .ok {
+            border-color: #2ecc71 !important;
+            background-color: #e8f8e8;
+        }
+        .texto-erro {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #saida {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <form id="formulario">
+        <h2>Validação de Cadastro</h2>
+
+        <!-- campo de nome -->
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <div id="erroNome" class="texto-erro"></div>
+
+        <!-- campo de email -->
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="seuemail@exemplo.com">
+        <div id="erroEmail" class="texto-erro"></div>
+
+        <!-- botão enviar -->
+        <button type="submit">Enviar</button>
+
+        <!-- mensagem de saída -->
+        <div id="saida"></div>
+    </form>
+
+    <script>
+        let formulario = document.getElementById("formulario");
+        let nome = document.getElementById("nome");
+        let email = document.getElementById("email");
+        let erroNome = document.getElementById("erroNome");
+        let erroEmail = document.getElementById("erroEmail");
+        let saida = document.getElementById("saida");
+
+        formulario.addEventListener("submit", function(event) {
+            // impede a página de recarregar
+            event.preventDefault();
+
+            let temErro = false;
+            erroNome.textContent = "";
+            erroEmail.textContent = "";
+            saida.textContent = "";
+
+            // valida se o nome tem no mínimo 3 letras
+            if (nome.value.trim().length < 3) {
+                nome.classList.add("erro");
+                nome.classList.remove("ok");
+                erroNome.textContent = "O nome precisa ter pelo menos 3 letras.";
+                temErro = true;
+            } else {
+                nome.classList.add("ok");
+                nome.classList.remove("erro");
+            }
+
+            // valida se o email tem @
+            if (!email.value.includes("@")) {
+                email.classList.add("erro");
+                email.classList.remove("ok");
+                erroEmail.textContent = "O email precisa conter @.";
+                temErro = true;
+            } else {
+                email.classList.add("ok");
+                email.classList.remove("erro");
+            }
+
+            // mostra mensagem final
+            if (temErro) {
+                saida.textContent = "Corrija os campos destacados.";
+                saida.style.color = "#e74c3c";
+            } else {
+                saida.textContent = "Formulário enviado com sucesso! ✅";
+                saida.style.color = "#2ecc71";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Validação em Tempo Real</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 380px;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s;
+        }
+        /* classes de validação */
+        .erro {
+            border-color: #e74c3c !important;
+            background-color: #ffe6e6;
+        }
+        .ok {
+            border-color: #2ecc71 !important;
+            background-color: #e8f8e8;
+        }
+        .texto-erro {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 4px;
+            min-height: 18px;
+        }
+    </style>
+</head>
+<body>
+    <form id="formulario">
+        <h2>Validação em Tempo Real</h2>
+
+        <!-- campo de nome -->
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <div id="erroNome" class="texto-erro"></div>
+
+        <!-- campo de email -->
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="seuemail@exemplo.com">
+        <div id="erroEmail" class="texto-erro"></div>
+    </form>
+
+    <script>
+        let nome = document.getElementById("nome");
+        let email = document.getElementById("email");
+        let erroNome = document.getElementById("erroNome");
+        let erroEmail = document.getElementById("erroEmail");
+
+        // valida o nome enquanto o usuário digita
+        nome.addEventListener("keyup", function() {
+            if (nome.value.trim().length < 3) {
+                nome.classList.add("erro");
+                nome.classList.remove("ok");
+                erroNome.textContent = "O nome precisa ter pelo menos 3 letras.";
+            } else {
+                nome.classList.add("ok");
+                nome.classList.remove("erro");
+                erroNome.textContent = "";
+            }
+        });
+
+        // valida o email enquanto o usuário digita
+        email.addEventListener("keyup", function() {
+            if (!email.value.includes("@")) {
+                email.classList.add("erro");
+                email.classList.remove("ok");
+                erroEmail.textContent = "O email precisa conter @.";
+            } else {
+                email.classList.add("ok");
+                email.classList.remove("erro");
+                erroEmail.textContent = "";
+            }
+        });
+    </script>
+</body>
+</html>

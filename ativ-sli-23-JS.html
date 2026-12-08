@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Estilizando Formulário</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        /* fundo branco, sombra e bordas arredondadas */
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        /* labels com negrito */
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #34495e;
+        }
+        /* inputs borda azul clara e padding */
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 2px solid #85c1e9;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        /* quando o input estiver em foco -> borda azul */
+        input:focus, textarea:focus {
+            border-color: #2980b9;
+        }
+        /* botão fundo azul, borda arredondada e hover */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #1f618d;
+        }
+    </style>
+</head>
+<body>
+    <form id="formulario">
+        <h1>Formulário de Contato</h1>
+
+        <!-- campo de nome -->
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome completo">
+
+        <!-- campo de email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="seuemail@exemplo.com">
+
+        <!-- campo de idade -->
+        <label for="idade">Idade:</label>
+        <input type="number" id="idade" placeholder="Digite sua idade">
+
+        <!-- campo de mensagem -->
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
+
+        <!-- botão de enviar -->
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
